@@ -2,14 +2,14 @@ name: Deploy to EC2
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   detect-and-deploy:
     runs-on: ubuntu-latest
     permissions:
       id-token: write
-      contents: read  
+      contents: read
 
     steps:
       - name: Checkout
@@ -30,7 +30,7 @@ jobs:
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v3
         with:
-          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/GitHubRepo-DorukEmre-marcel-react-ts-docker-deploy-role
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/GitHubRepo-DorukEmre-marcel-react-docker-deploy-role
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Deploy frontend
@@ -43,7 +43,7 @@ jobs:
               -F /home/ubuntu/.ssh/config \
               -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new' \
             sudo -u ubuntu bash -lc 'export HOME=/home/ubuntu; \
-              cd /home/ubuntu/marcel-react-ts-docker && \
+              cd /home/ubuntu/marcel-react-docker && \
               make deploy_frontend'"
 
           echo "Sending SSM command to instances: $INSTANCE_IDS"
@@ -83,7 +83,7 @@ jobs:
               -F /home/ubuntu/.ssh/config \
               -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new' \
             sudo -u ubuntu bash -lc 'export HOME=/home/ubuntu; \
-              cd /home/ubuntu/marcel-react-ts-docker && \
+              cd /home/ubuntu/marcel-react-docker && \
               make deploy_backend'"
 
           echo "Sending SSM command to instances: $INSTANCE_IDS"
@@ -123,7 +123,7 @@ jobs:
               -F /home/ubuntu/.ssh/config \
               -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new' \
             sudo -u ubuntu bash -lc 'export HOME=/home/ubuntu; \
-              cd /home/ubuntu/marcel-react-ts-docker && \
+              cd /home/ubuntu/marcel-react-docker && \
               make update_repo'"
 
           echo "Sending SSM command to instances: $INSTANCE_IDS"
