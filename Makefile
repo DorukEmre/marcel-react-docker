@@ -19,10 +19,9 @@ deploy_frontend: update_repo build_frontend_prod
 	docker compose -f docker-compose.prod.yml restart marcel-caddy
 
 deploy_backend: update_repo
-	docker compose -f docker-compose.prod.yml build
-	docker compose -f docker-compose.prod.yml up -d
-	docker image prune -f
+	docker compose -f docker-compose.prod.yml up -d --build
 
+deploy_full: update_repo prod_detached
 
 # Clean / build frontend
 
