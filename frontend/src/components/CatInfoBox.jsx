@@ -1,5 +1,6 @@
 import useAxiosPrivate from '../hooks/useAxiosPrivate'
 import { useState } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import Card from './Card'
 
 const CatInfoBox = ({
@@ -11,6 +12,8 @@ const CatInfoBox = ({
   userIsDemo,
 }) => {
   const axiosPrivate = useAxiosPrivate()
+  const navigate = useNavigate()
+  const location = useLocation()
   const [allComments, setAllComments] = useState([])
 
   const getComments = async (postId) => {

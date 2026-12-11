@@ -1,10 +1,13 @@
 import Popper from '@mui/material/Popper'
 import useAxiosPrivate from '../hooks/useAxiosPrivate'
 import { useState } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import BasicModal from './BasicModal'
 
 const MenuPopper = ({ post, currentUserId, userIsDemo, ...props }) => {
   const axiosPrivate = useAxiosPrivate()
+  const navigate = useNavigate()
+  const location = useLocation()
 
   const [openDemoUserModal, setOpenDemoUserModal] = useState(false)
   const handleOpenDemoUserModal = () => setOpenDemoUserModal(true)

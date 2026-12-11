@@ -69,12 +69,13 @@ const ProfileMe = () => {
     const controller = new AbortController()
     setSendingFile(true)
 
-    // console.log(croppedImage)
-    const blob = dataUrlToBlob(croppedImage)
-    // console.log(blob)
-    formData.append('file', blob)
-
     try {
+      // console.log(croppedImage)
+      const blob = dataUrlToBlob(croppedImage)
+      // console.log(blob)
+      const formData = new FormData()
+      formData.append('file', blob)
+
       // axios.post(url[, data[, config]])
       const response = await axiosPrivate.put(
         'api/profile/updatePicture',
@@ -94,6 +95,7 @@ const ProfileMe = () => {
       setSendingFile(false)
       handleCloseModal()
     } catch (err) {
+      setSendingFile(false)
       console.error('Login again err', err)
       if (!err?.response) {
         console.log('No Server Response')
@@ -377,7 +379,7 @@ const ProfileMe = () => {
           {sendingFile && (
             <BasicModal
               openModal={sendingFile}
-              handleCloseModal={() => sendingFile(false)}
+              handleCloseModal={() => setSendingFile(false)}
               className="sending-file-modal confirmation-modal"
               modalMsg="File uploading"
               displayButton={false}

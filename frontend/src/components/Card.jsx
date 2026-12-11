@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import Collapsible from 'react-collapsible'
+import CollapsibleModule from 'react-collapsible'
 import { Link } from 'react-router-dom'
 import {
   closeIcon,
@@ -13,6 +13,8 @@ import {
 import { profileInactive } from '../assets/nav_icons'
 import Comments from '../components/Comments'
 import MenuPopper from './MenuPopper'
+
+const Collapsible = CollapsibleModule.default ?? CollapsibleModule
 
 const Card = React.forwardRef(({ post, ...props }, ref) => {
   const [anchorPopper, setAnchorPopper] = useState(null)
@@ -34,9 +36,8 @@ const Card = React.forwardRef(({ post, ...props }, ref) => {
           <button
             aria-describedby="menu"
             type="button"
-            className={`toggle-location-button ${
-              post.showLocation ? 'location-on' : 'location-off'
-            } ${!hasValidGps ? 'no-gps' : null}`}
+            className={`toggle-location-button ${post.showLocation ? 'location-on' : 'location-off'
+              } ${!hasValidGps ? 'no-gps' : null}`}
             onClick={
               hasValidGps
                 ? (e) => props.handleToggleLocation(e, post._id)
@@ -73,9 +74,9 @@ const Card = React.forwardRef(({ post, ...props }, ref) => {
                 src={
                   typeof post.user.profilePicUrl !== 'undefined'
                     ? `${post.user.profilePicUrl.slice(
-                        0,
-                        49,
-                      )}/w_72,h_72,c_scale${post.user.profilePicUrl.slice(49)}`
+                      0,
+                      49,
+                    )}/w_72,h_72,c_scale${post.user.profilePicUrl.slice(49)}`
                     : profileInactive
                 }
                 alt="user profile picture"
@@ -130,9 +131,8 @@ const Card = React.forwardRef(({ post, ...props }, ref) => {
       <section className="card--image-container">
         <img
           className=""
-          src={`${post.imageUrl.slice(0, 49)}/w_${props.imageXY},h_${
-            props.imageXY
-          },c_scale${post.imageUrl.slice(49)}`}
+          src={`${post.imageUrl.slice(0, 49)}/w_${props.imageXY},h_${props.imageXY
+            },c_scale${post.imageUrl.slice(49)}`}
           alt="cat picture"
           loading="lazy"
         />
@@ -145,7 +145,7 @@ const Card = React.forwardRef(({ post, ...props }, ref) => {
         >
           <button className="like-button icon-button">
             {post.greatCat.find((x) => x == props.currentUserId) !=
-            undefined ? (
+              undefined ? (
               <img className="" src={likeTrueIcon} height="24px" width="24px" />
             ) : (
               <img
@@ -186,9 +186,9 @@ const Card = React.forwardRef(({ post, ...props }, ref) => {
             postId={post._id}
             comments={
               props.allComments &&
-              props.allComments.find((obj) => obj.postId === post._id)
+                props.allComments.find((obj) => obj.postId === post._id)
                 ? props.allComments.find((obj) => obj.postId === post._id)
-                    .comments
+                  .comments
                 : []
             }
             setAllComments={props.setAllComments}

@@ -1,25 +1,28 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { Link, useNavigate, useLocation, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useLocation, useParams } from 'react-router-dom'
 import useAxiosPrivate from '../hooks/useAxiosPrivate'
 import useAuth from '../hooks/useAuth'
 import { profileInactive } from '../assets/nav_icons'
 import Posts from '../components/Posts'
 
 const ProfileUser = () => {
+  const { userid } = useParams()
+
+  // Remount when the profile changes so state and pagination do not leak
+  // between users.
+  return <ProfileUserContent key={userid} userid={userid} />
+}
+
+const ProfileUserContent = ({ userid }) => {
   const { auth } = useAuth()
   const currentUserId = auth.userId
   const userIsDemo = auth.userId === '63d3c10333c5e6dad3f910d9' ? true : false
-
-  const params = useParams()
-  const userid = params.userid
 
   const axiosPrivate = useAxiosPrivate()
   const navigate = useNavigate()
   const location = useLocation()
 
-  if (userid === currentUserId) {
-    navigate('/profile/me', { state: { from: location }, replace: true })
-  }
+  const isOwnProfile = userid === currentUserId
 
   const [profilePicUrl, setProfilePicUrl] = useState(null)
   const [username, setUsername] = useState(null)
@@ -32,6 +35,8 @@ const ProfileUser = () => {
   const [pageNum, setPageNum] = useState(1)
 
   useEffect(() => {
+    if (isOwnProfile) return
+
     let isMounted = true
     const controller = new AbortController()
 
@@ -64,9 +69,11 @@ const ProfileUser = () => {
       isMounted = false
       controller.abort()
     }
-  }, [])
+  }, [isOwnProfile])
 
   useEffect(() => {
+    if (isOwnProfile) return
+
     setIsLoading(true)
     setIsError(false)
     setError({})
@@ -106,7 +113,7 @@ const ProfileUser = () => {
       isMounted = false
       controller.abort()
     }
-  }, [pageNum])
+  }, [pageNum, isOwnProfile])
 
   const intObserver = useRef()
   const lastPostRef = useCallback(
@@ -126,6 +133,10 @@ const ProfileUser = () => {
     },
     [isLoading, hasNextPage],
   )
+
+  if (isOwnProfile) {
+    return <Navigate to="/profile/me" state={{ from: location }} replace />
+  }
 
   if (isError) return <p className="center">Error: {error.message}</p>
 
